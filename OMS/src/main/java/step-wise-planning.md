@@ -87,7 +87,7 @@ This comes before orders because an order belongs to a user. The order code need
 
 **Steps**
 
-- [ ] **1. Role on the user.** Add a `Role` enum (`USER`, `ADMIN`) and a `role` column on `User`, defaulting to `USER`. Registration always sets `USER`; never read the role from the request body.
+- [X] **1. Role on the user.** Add a `Role` enum (`USER`, `ADMIN`) and a `role` column on `User`, defaulting to `USER`. Registration always sets `USER`; never read the role from the request body.
 - [ ] **2. JWT service.** Add the `jjwt` dependencies. Create `JwtService` with `generate(user)` and `parse(token)`. Keep `jwt.secret` in `application.yaml`.
 - [ ] **3. Real login response.** In `AuthService.login()`, return a generated token and the user's actual role instead of `"verified"` and `"admin"`.
 - [ ] **4. Auth filter.** Create `JwtAuthFilter` (`OncePerRequestFilter`). It reads `Authorization: Bearer <token>` and sets the user and role in the security context.
